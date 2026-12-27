@@ -18,19 +18,65 @@ repositories {
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-actuator'
-	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-	implementation 'org.springframework.boot:spring-boot-starter-mail'
-	implementation 'org.springframework.boot:spring-boot-starter-security'
-	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	// Spring MVC: REST controllers
 	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+
+	// Validation: @Valid, @NotBlank, @Email ...
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+	// Spring Data JPA + Hibernate
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+	// PostgreSQL driver
 	runtimeOnly 'org.postgresql:postgresql'
-	testImplementation 'org.springframework.boot:spring-boot-starter-actuator-test'
-	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
-	testImplementation 'org.springframework.boot:spring-boot-starter-mail-test'
-	testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
-	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+
+	// Flyway: database migrations
+	implementation 'org.springframework.boot:spring-boot-starter-flyway'
+	implementation 'org.flywaydb:flyway-database-postgresql'
+
+	// Redis
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+
+	// Spring Security
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+
+	// JWT encode/decode (Nimbus), no extra library needed
+	implementation 'org.springframework.security:spring-security-oauth2-jose'
+
+	// Spring Mail
+	implementation 'org.springframework.boot:spring-boot-starter-mail'
+
+	// Actuator: /actuator/health
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+	// ---------- Optional ----------
+	// API documentation (Swagger UI). Check which springdoc version matches your Spring Boot version.
+	 implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:CHECK_VERSION'
+
+	// Automatic restart during development
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+	// Spring Boot starts docker-compose.yml by itself and configures the connections
+	developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
+
+	// ---------- Testing ----------
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-validation-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
+	testImplementation 'org.springframework.boot:spring-boot-starter-flyway-test'
+
+	// Testcontainers: real PostgreSQL and Redis in tests
+	testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+	testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+	testImplementation 'org.testcontainers:testcontainers-postgresql'
+
+	// Awaitility: waiting for asynchronous results
+	testImplementation 'org.awaitility:awaitility'
+
+	// GreenMail: SMTP server to check emails in tests
+	testImplementation 'com.icegreen:greenmail-junit5:CHECK_VERSION'
+
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

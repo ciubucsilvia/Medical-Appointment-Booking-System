@@ -1,0 +1,30 @@
+# Read only when the "dev" profile is active.
+# Activate it with: ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+# or, in IntelliJ, by writing "dev" in the "Active profiles" field.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/medibook   # 5433 is the port exposed in docker-compose.yml
+    username: medibook
+    password: ${DB_PASSWORD:medibook-dev}            # same value as in the .env file; the default is used if the variable is not set
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  mail:
+    host: localhost
+    port: 1025                                       # Mailpit SMTP port; read the emails at http://localhost:8025
+
+  jpa:
+    show-sql: false                                  # set to true to print every SQL statement
+
+logging:
+  level:
+    root: INFO
+    com.example.medibook: DEBUG                      # replace with your own base package
+
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:dev-only-secret-change-me-at-least-32-characters}   # development value only; never use it in production

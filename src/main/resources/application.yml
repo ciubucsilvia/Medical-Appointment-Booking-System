@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: medibook
+
+  jpa:
+    open-in-view: false            # do not keep the Hibernate session open during the web request
+    hibernate:
+      ddl-auto: validate           # Flyway creates the schema; Hibernate only checks that it matches
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC           # store all date and time values in UTC
+
+  flyway:
+    enabled: true                  # run the scripts from db/migration at startup
+
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true   # reject JSON with unknown fields (check the exact key name in your version)
+
+  mail:
+    host: ${MAIL_HOST:localhost}   # SMTP server; Mailpit in development
+    port: ${MAIL_PORT:1025}
+
+server:
+  error:
+    include-message: never         # do not expose internal error messages in responses
+    include-stacktrace: never      # never return stack traces to clients
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info       # expose only the Actuator endpoints that are needed
+  endpoint:
+    health:
+      show-details: when-authorized   # health details only for authorized users
+
+app:
+  mail:
+    from: no-reply@medibook.local  # sender address of all emails
+  security:
+    jwt:
+      secret: ${JWT_SECRET}        # at least 32 characters; comes from an environment variable
+      expiration-minutes: 30       # how long a JWT stays valid
+  booking:
+    hold-minutes: 10               # how long a slot stays blocked (status HELD) before it expires
